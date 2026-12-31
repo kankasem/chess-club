@@ -1,0 +1,109 @@
+:root{--bg:#3a0c19;--deep:#2a0711;--panel:#4b1424;--line:#7c3a4a;--ink:#fdeee6;--soft:#e2bfb8;--light:#f4dccb;--dark:#b04a4c;--hot:#86e6d5;--on-hot:#0b2f2a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{height:100%}
+body{color-scheme:dark;margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:6px max(16px,3vw);background:var(--deep)}
+header strong{font:600 22px/1.2 "Zilla Slab",Rockwell,Georgia,serif}
+.grow{flex:1}
+h1,h2{font-family:"Zilla Slab",Rockwell,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,50px)}h2{font-size:32px}
+p{margin:0}
+main{flex:1;width:100%;max-width:1240px;margin:auto;padding:16px max(16px,3vw) 28px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(330px,1fr);gap:clamp(18px,3.5vw,52px);align-items:center}
+.table{width:100%;max-width:min(100%,calc(100dvh - 190px));min-width:min(100%,300px);justify-self:end}
+.frame{padding:clamp(6px,1.4vw,14px);background:linear-gradient(135deg,#7b2a33,#551722);border-radius:6px;box-shadow:0 18px 0 -6px var(--deep)}
+#board{position:relative;aspect-ratio:1;user-select:none;-webkit-user-select:none}
+#board.live{touch-action:none}
+.squares{position:absolute;inset:0;display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr)}
+.squares button{all:unset;position:relative;background:var(--light);color:#8d3236;cursor:inherit}
+.squares button[data-shade=dark]{background:var(--dark);color:var(--light)}
+.squares button::before,.squares button::after{position:absolute;font:600 clamp(9px,1.5vw,13px)/1 Figtree,sans-serif}
+.squares button::before{content:attr(data-rank);top:4%;left:4%}
+.squares button::after{content:attr(data-file);bottom:4%;right:5%}
+.squares button:focus-visible{outline:3px solid var(--hot);outline-offset:-3px;z-index:1}
+.squares .last{background:#f0c08a}.squares .last[data-shade=dark]{background:#d17f52}
+.squares .sel,.squares .over{background:#5fc9b6!important}
+.squares .hint{box-shadow:inset 0 0 0 5px #1f9d8a}
+.squares .check{background:radial-gradient(circle,#ff2b2b 20%,#c40f1f 75%)!important}
+.squares .to{background-image:radial-gradient(circle,#12695ccc 17%,transparent 19%);cursor:pointer}
+.squares .take{background-image:radial-gradient(circle,transparent 58%,#12695ccc 60%)}
+.pieces{position:absolute;inset:0;pointer-events:none}
+.piece{position:absolute;width:12.5%;height:12.5%;transition:transform .18s ease-out}
+.piece svg,.promo svg{display:block;width:100%;height:100%}
+.held{transition:none;z-index:2;scale:1.12}
+.live{cursor:grab}
+.promo{position:absolute;z-index:3;width:12.5%;height:50%;display:grid;background:#fff6ee;box-shadow:0 6px 24px #0009}
+.promo button{all:unset;cursor:pointer}.promo button:hover,.promo button:focus-visible{background:var(--hot)}
+.player{display:flex;align-items:center;gap:10px;height:46px}
+.player b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .taken{flex:1;display:flex;height:22px;overflow:hidden}
+.player .taken svg{width:22px;margin-right:-9px;flex:none}
+.player .taken i{font-style:normal;color:var(--soft);margin-left:14px;line-height:22px}
+.player#bottom{margin-top:6px}
+time{font:600 24px/1 "Zilla Slab",serif;font-variant-numeric:tabular-nums;padding:7px 10px;border-radius:4px;background:var(--deep)}
+time.run{background:var(--light);color:#3a0c19}time.low{background:#ff4b4b;color:#fff}
+
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:4px;background:var(--panel);cursor:pointer}
+button:hover{background:#64203399;border-color:var(--soft)}
+button:disabled{opacity:.5;cursor:default}
+button.main{background:var(--hot);border-color:var(--hot);color:var(--on-hot);font-weight:600}
+button.main:hover{background:#b5f4e8}
+button.quiet{border:0;background:none;padding:8px;color:var(--soft)}
+.wide{width:100%}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input:not([type=radio]),select{height:46px;width:100%;padding:0 12px;border:1px solid var(--line);border-radius:4px;background:var(--deep)}
+input::placeholder{color:#c08f8f;opacity:1}
+label{font-weight:500}
+.row{display:flex;gap:8px;margin-top:6px}.row input{flex:1}.row button{flex:none}
+.side form,.side #humanPane,#game{display:grid;gap:14px}
+.side #chal,.side #roomJoin{gap:0}
+#join p{color:var(--soft)}
+#join .row{margin:0}
+.side .error{color:#ffb3ab}.error:empty{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:none;color:var(--soft);font:600 21px/1.2 "Zilla Slab",serif;padding:8px 4px;border-bottom:4px solid transparent}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--hot)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0;margin-bottom:6px}
+fieldset p{color:var(--soft);margin-top:6px;font-size:15px;min-height:1.5em}
+#openNote{min-height:3em}
+.levels,.seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.seg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick{position:relative;display:grid;place-items:center;text-align:center;min-height:44px;padding:5px 4px;border:1px solid var(--line);border-radius:4px;background:var(--panel);cursor:pointer;font-size:15px;line-height:1.15}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.pick:hover{border-color:var(--soft)}
+.pick:has(:checked){background:var(--light);color:#3a0c19;border-color:var(--light);font-weight:600}
+.pick:has(:focus-visible){outline:3px solid var(--hot);outline-offset:2px}
+#openings{display:flex;flex-wrap:wrap;gap:5px;max-height:236px;overflow-y:auto;overscroll-behavior:contain}
+#openings .pick{padding:5px 11px;min-height:40px}
+#openings h3{flex-basis:100%;margin:6px 0 0;font:500 14px/1.3 Figtree,sans-serif;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two select{margin-top:6px}
+#netNote{color:var(--soft)}
+#online{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--soft)}
+#online button{color:var(--ink);min-height:40px;padding:4px 12px}
+#live{display:grid;gap:8px}#live:empty,#online:empty{display:none}
+.card{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-radius:4px;background:var(--light);color:#3a0c19}
+.card span{flex:1 1 130px;overflow-wrap:anywhere}
+.card .code{font:600 34px/1 "Zilla Slab",serif;letter-spacing:.1em}
+.card button{color:#3a0c19;background:none;border-color:#3a0c1966;padding:6px 12px}
+.card button.main{background:#3a0c19;color:#fff;border-color:#3a0c19}
+#toasts{display:grid;gap:8px}#toasts:not(:empty){margin-bottom:16px}
+#sub{color:var(--soft);min-height:3em}
+#moves{list-style:none;margin:0;padding:6px;background:var(--deep);border-radius:4px;height:230px;overflow-y:auto;align-content:start;display:grid;grid-template-columns:44px 1fr 1fr;grid-auto-rows:34px}
+#moves span{color:var(--soft);display:grid;place-items:center;font-size:14px}
+#moves button{min-height:0;height:34px;border:0;background:none;text-align:left;padding:0 10px;font-weight:500}
+#moves button[aria-current]{background:var(--light);color:#3a0c19}
+#moves p{grid-column:1/-1;padding:6px 10px;color:var(--soft)}
+.nav{display:flex;gap:4px}.nav button{flex:1;padding:4px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts button{flex:1 1 auto}
+footer{padding:14px max(16px,3vw);background:var(--deep);color:var(--soft);font-size:14px}footer a{color:inherit}
+@media(max-width:760px){
+  main{grid-template-columns:minmax(0,1fr);align-content:start;gap:14px;margin-block:0}
+  .table{justify-self:center;max-width:min(100%,70dvh)}
+  body[data-screen=lobby] .table,body[data-screen=join] .table{max-width:min(62vw,300px)}
+  body:not([data-screen=game]) .player#top{display:none}
+  #moves{height:150px}h2{font-size:27px}
+}
+claude-people:not(:defined),claude-comment:not(:defined),claude-share:not(:defined){display:none}
+@media(max-width:480px){.levels{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.4fr)}.levels .pick{font-size:14px;padding:5px 2px}}
+@media(prefers-reduced-motion:reduce){.piece{transition:none}}
